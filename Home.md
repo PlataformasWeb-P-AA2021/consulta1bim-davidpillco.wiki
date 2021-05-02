@@ -148,5 +148,9 @@ que compartan una etiqueta.
 * **De existencia:** obliga a que la propiedad exista en todos los nodos con la misma etiqueta.
 * **De clave (Node Key):** obliga a que una propiedad o un conjunto de estas existan y sean únicas.
 
+# Conclusiones
 
+* Los gestores como los que se han tratado son muy importante de conocerlos y manejarlos ya que por medio de estos se puede representar datos que están conectados, de una manera directa la cual es leíble y fácil de entender ya que además implementa consultas referidas a la estructura en grafos por el uso de algoritmos basado en grafos. Es por ellos que incluso hasta las emplean grandes empresas que se mencionó anteriormente.
+
+* A pesar de su manera de manejarse estos gestores no están muy bien posicionados, por lo tanto, este modelo de datos no está estandarizado y ahí es donde se presenta la dificultad la presentar el cambio a otro gestor. Y conjuntamente con la ausencia de herramientas para ETL, modelado, etc.
 
