@@ -42,7 +42,7 @@ conocer su estado (flechas verdes en la imagen).
     - Las instancias secundarias se comunican con la principal para obtener actualizaciones de los datos (flechas azules en la imagen).
     - Las lecturas se pueden hacer sobre cualquier instancia, garantizando la accesibilidad (disponibilidad).
 <p align="center">
-<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/arquitectura.PNG" alt="drawing" width="400">
+<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/arquitectura.PNG" alt="drawing" width="300">
 </p>
 
 * En caso de que la instancia principal deje de estar operativa, el resto de instancias votan para determinar cuál va a ser, de entre ellas, la nueva instancia principal.
@@ -52,13 +52,25 @@ votos (arbitrer). Esta instancia no contiene réplicas de los datos.
 
 ### Arquitectura: Casual Cluster
 * En la arquitectura Casual Cluster existen dos tipos de componentes:
+
     - Core Servers: su principal cometido es el de salvaguardar los datos, siguiendo el protocolo Raft (_https://raft.github.io/_). De esta forma, la escritura de datos recibida por parte de una aplicación cliente se propaga desde un Core Server al resto, y se considera exitosa si, al menos, la mitad más uno de los Core Servers la ha efectuado con éxito.
     - Read replicas: el cometido de estas réplicas es el de escalar la carga de trabajo de las operaciones de lectura. Contienen réplicas de los datos almacenados en los Core Servers, y pueden recibir peticiones de lectura por parte de los clientes. Cada determinado tiempo (usualmente, milisegundos), lanzan una petición asíncrona a un Core Server para recibir una copia actual de los datos.
 <p align="center">
-<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/arquitectura.PNG" alt="drawing" width="400">
+<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/casual_cluster.PNG" alt="drawing" width="300">
 </p>
 
+* Casual Consistency: la arquitectura garantiza que un cliente que haya efectuado determinadas operaciones de escritura, al realizar una operación de lectura este mismo cliente vea siempre los datos que el mismo ha escrito.
+     - Al ejecutar una transacción, el cliente solicita una marca (bookmark)
+que luego podrá “presentar” como parámetro en subsecuentes
+transacciones.
+     - Utilizando ese bookmark, el clúster puede garantizar que el cliente
+sólo efectuará lecturas sobre servidores que hayan procesado la
+transacción del cliente que generó ese bookmark.
 
+## Modelo de datos
+* Neo4j es una base de datos orientada a grafos que se compone de dos elementos fundamentales:
+     - **Nodos**, que representan entidades con un concepto de identidad único. Por ejemplo, pueden representar personas en la base de datos.
+     - **Relaciones**, que representan conexiones o interacciones entre los diferentes nodos. Por ejemplo, una relación puede representar una conexión de amistad entre dos personas representadas como nodos.
+* La siguiente imagen muestra un ejemplo* de base de datos en Neo4j:
 
-    
 
