@@ -108,9 +108,27 @@ Cypher es el lenguaje desarrollado por Neo4j para la creación de bases de datos
 
 ## Cypher: crear relaciones con CREATE y MATCH
 
-La operación CREATE permite también crear relacionesentre nodos. Las diferentes operaciones CREATE han de ejecutarse juntas para poder acceder a las variables temporales que apuntan a los diferentes nodos creados:
+La operación CREATE permite también crear relaciones entre nodos. Las diferentes operaciones CREATE han de ejecutarse juntas para poder acceder a las variables temporales que apuntan a los diferentes nodos creados:
 <p align="center">
 <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/relaciones.PNG" alt="drawing" width="500"/>
 </p>
+
+### Cypher: consultas con el operador MATCH
+
+* El operador MATCH permite hacer consultas con condiciones sobre los datos de los nodos y sus relaciones.
+* La siguiente consulta devolvería todos los nodos etiquetados como “persona”:
+<p align="center">
+<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/match.PNG" alt="drawing" width="500"/>
+</p>
+
+
+### Cypher: el operador SET
+
+* El operador SET puede utilizarse para añadir nuevas propiedades a un
+nodo.
+* • En la siguiente instrucción, se añadiría la propiedad apellido1 al nodo
+con etiqueta persona y cuyo valor en la propiedad nombre sea Laro. Si la
+propiedad ya existe en el nodo.
+
 
 
