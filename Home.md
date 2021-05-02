@@ -2,7 +2,7 @@
 ## Introducción: Revisión histórica de Neo4j
 Base de datos NoSQL orientada a grafos. Almacena la información utilizando estructuras en grafo formadas por nodos y aristas.
 <p align="center">
-<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/intro.PNG" alt="drawing" width="500" aling ="center"/>
+<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/intro.PNG" alt="drawing" width="500"/>
 </p>
 
 ## Introducción: ¿Quién y para qué se usa Neo4j?
@@ -32,13 +32,33 @@ distribuidos en diferentes espacios geográficos.
 un clúster está compuesto de una
 instancia principal (máster) y cero o
 más instancias secundarias (slave).
+
     - Todas las instancias, tanto la principal como las
 secundarias, tienen una copia completa de toda
 la base de datos creada con Neo4j.
     - Todas las instancias se comunican
 constantemente con el resto para coordinarse y
 conocer su estado (flechas verdes en la imagen).
+    - Las instancias secundarias se comunican con la principal para obtener actualizaciones de los datos (flechas azules en la imagen).
+    - Las lecturas se pueden hacer sobre cualquier instancia, garantizando la accesibilidad (disponibilidad).
 <p align="center">
-<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/intro.PNG" alt="drawing" width="500" aling ="center"/>
+<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/arquitectura.PNG" alt="drawing" width="400">
 </p>
+
+* En caso de que la instancia principal deje de estar operativa, el resto de instancias votan para determinar cuál va a ser, de entre ellas, la nueva instancia principal.
+
+    - En caso de que se prevean empates, pueden crearse instancias de desempate de
+votos (arbitrer). Esta instancia no contiene réplicas de los datos.
+
+### Arquitectura: Casual Cluster
+* En la arquitectura Casual Cluster existen dos tipos de componentes:
+    - Core Servers: su principal cometido es el de salvaguardar los datos, siguiendo el protocolo Raft (_https://raft.github.io/_). De esta forma, la escritura de datos recibida por parte de una aplicación cliente se propaga desde un Core Server al resto, y se considera exitosa si, al menos, la mitad más uno de los Core Servers la ha efectuado con éxito.
+    - Read replicas: el cometido de estas réplicas es el de escalar la carga de trabajo de las operaciones de lectura. Contienen réplicas de los datos almacenados en los Core Servers, y pueden recibir peticiones de lectura por parte de los clientes. Cada determinado tiempo (usualmente, milisegundos), lanzan una petición asíncrona a un Core Server para recibir una copia actual de los datos.
+<p align="center">
+<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/arquitectura.PNG" alt="drawing" width="400">
+</p>
+
+
+
+    
 
