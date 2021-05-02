@@ -72,5 +72,42 @@ transacción del cliente que generó ese bookmark.
      - **Nodos**, que representan entidades con un concepto de identidad único. Por ejemplo, pueden representar personas en la base de datos.
      - **Relaciones**, que representan conexiones o interacciones entre los diferentes nodos. Por ejemplo, una relación puede representar una conexión de amistad entre dos personas representadas como nodos.
 * La siguiente imagen muestra un ejemplo* de base de datos en Neo4j:
+<p align="center">
+<img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/images/modelo_datos.PNG" alt="drawing" width="500"/>
+</p>
+## Criterios de diseño
+* El proceso de modelado consiste en crear una estructura gráfica que exprese las preguntas que queremos hacer de nuestro dominio, por ello se debe:
+1. Identificar las preguntas del dominio.
+2. Identificar las entidades y las relaciones que aparecen en estas preguntas.
+3. Traducirlas en expresiones Cypher.
+
+### En general,
+
+* Los nombres comunes se convierten en etiquetas: "usuario" y “libro”.
+* Los verbos se convierten en nombres de relación: “leido“. Estas pueden contener propiedades que indiquen la intensidad de la relación.
+* Un nombre propio se refiere a una instancia (nodo) y sus características se definirán como propiedades.
+* Los nombres comunes que se pueden generalizar (personas incluye usuarios, administradores y supervisores) se les asignará una etiqueta.
+
+## Lenguaje de consulta y manipulación de datos: Cypher
+
+Cypher es el lenguaje desarrollado por Neo4j para la creación de bases de datos así como para realizar operaciones de inserción, modificado, borrado y consulta de los datos.
+* Es un lenguaje declarativo, inspirado en SQL.
+* • Orientado a la descripción de patrones en grafos.
+### Tipos de datos
+* **Básicos** 
+     - **Booleano:** puede tomar como valores verdadero o falso.
+     - ** Integer:** entero de 64 bits (equivalente al tipo long en Java).
+     - **Float**: coma flotante de 64 bits (equivalente al tipo double en Java).
+     - **String:** valor de tipo texto.
+     - **List:** lista de elementos ordenados (equivalente al tipo list en Java).
+     - **Map:** mapa de pares clave/valor (equivalente al tipo map en Java).
+* **De estructura:**
+     - **Node:** almacena un nodo del grafo con sus propiedades.
+     - **Relationship:** almacena una relación del grafo con sus propiedades.
+     - **Path:** almacena una ruta en el grafo.
+
+## Cypher: crear relaciones con CREATE y MATCH
+
+La operación CREATE permite también crear relacionesentre nodos. Las diferentes operaciones CREATE han de ejecutarse juntas para poder acceder a las variables temporales que apuntan a los diferentes nodos creados:
 
 
