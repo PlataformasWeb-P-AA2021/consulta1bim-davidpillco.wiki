@@ -154,3 +154,5 @@ que compartan una etiqueta.
 
 * A pesar de su manera de manejarse estos gestores no están muy bien posicionados, por lo tanto, este modelo de datos no está estandarizado y ahí es donde se presenta la dificultad la presentar el cambio a otro gestor. Y conjuntamente con la ausencia de herramientas para ETL, modelado, etc.
 
+# Bibliografía
+* Zorrilla, M., & García, D. (2017). Gestores NoSQL – Neo4j. Obtenido de https://github.com/PlataformasWeb-P-AA2021/consulta1bim-davidpillco/blob/main/REA/NoSQL_Tema2_Neo4j.pdf
